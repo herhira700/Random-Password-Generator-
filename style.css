@@ -1,0 +1,273 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* ── Reset & Base ─────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Animated Gradient Background ────────────────────── */
+html, body {
+  min-height: 100vh;
+  font-family: 'Inter', sans-serif;
+  color: #e2e8f0;
+  background: linear-gradient(135deg, #020c1b 0%, #051a2e 40%, #062a4a 70%, #020c1b 100%);
+  background-size: 400% 400%;
+  animation: gradientShift 12s ease infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ── Floating orbs for depth ──────────────────────────── */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.35;
+  pointer-events: none;
+  z-index: 0;
+}
+
+body::before {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, #06b6d4, #0284c7);
+  top: -120px;
+  left: -120px;
+  animation: floatOrb 10s ease-in-out infinite alternate;
+}
+
+body::after {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, #38bdf8, #0ea5e9);
+  bottom: -100px;
+  right: -100px;
+  animation: floatOrb 14s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes floatOrb {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(30px, 30px) scale(1.1); }
+}
+
+/* ── Container (Glassmorphism card) ───────────────────── */
+.container {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  padding: 52px 44px;
+  width: min(480px, 90vw);
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset,
+    0 1px 0 rgba(255, 255, 255, 0.15) inset;
+  animation: cardIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ── Header ───────────────────────────────────────────── */
+.container h1 {
+  background: transparent;
+  color: #ffffff;
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-align: center;
+  line-height: 1.3;
+
+  /* Subtle gradient text */
+  background: linear-gradient(135deg, #ffffff 0%, #bae6fd 60%, #7dd3fc 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Lock icon above title ────────────────────────────── */
+.container h1::before {
+  content: '🔐';
+  display: block;
+  font-size: 2.4rem;
+  margin-bottom: 10px;
+  -webkit-text-fill-color: initial; /* emoji needs real color */
+}
+
+/* ── Password Display Row ─────────────────────────────── */
+.display {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 14px;
+  padding: 4px 4px 4px 18px;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.display:focus-within {
+  border-color: rgba(6, 182, 212, 0.7);
+  box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.2);
+}
+
+/* ── Password Input ───────────────────────────────────── */
+.display input {
+  flex: 1;
+  outline: none;
+  border: none;
+  background: transparent;
+  color: #e2e8f0;
+  font-family: 'Inter', monospace;
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  caret-color: #38bdf8;
+}
+
+.display input::placeholder {
+  color: rgba(148, 163, 184, 0.5);
+  letter-spacing: 0;
+  font-weight: 400;
+}
+
+/* ── Copy Icon Button ─────────────────────────────────── */
+.display i {
+  font-size: 1.1rem;
+  color: #7dd3fc;
+  cursor: pointer;
+  padding: 11px 16px;
+  border-radius: 10px;
+  background: rgba(14, 165, 233, 0.15);
+  border: 1px solid rgba(125, 211, 252, 0.2);
+  transition: color 0.2s, background 0.2s, transform 0.15s, border-color 0.2s;
+  flex-shrink: 0;
+}
+
+.display i:hover {
+  color: #22d3ee;
+  background: rgba(6, 182, 212, 0.2);
+  transform: scale(1.12);
+}
+
+.display i:active {
+  transform: scale(0.95);
+}
+
+/* ── Generate Button ──────────────────────────────────── */
+button {
+  position: relative;
+  width: 100%;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  padding: 16px 24px;
+  border-radius: 14px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: #ffffff;
+  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 50%, #0369a1 100%);
+  background-size: 200% 200%;
+  background-position: left center;
+  box-shadow:
+    0 4px 20px rgba(6, 182, 212, 0.45),
+    0 1px 0 rgba(255, 255, 255, 0.2) inset;
+  transition:
+    background-position 0.4s ease,
+    transform 0.15s ease,
+    box-shadow 0.25s ease;
+  overflow: hidden;
+}
+
+/* Shimmer sweep on hover */
+button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.15) 50%,
+    transparent 100%
+  );
+  transform: translateX(-100%);
+  transition: transform 0.45s ease;
+  border-radius: inherit;
+}
+
+button:hover::before {
+  transform: translateX(100%);
+}
+
+button:hover {
+  background-position: right center;
+  transform: translateY(-2px);
+  box-shadow:
+    0 8px 30px rgba(6, 182, 212, 0.55),
+    0 1px 0 rgba(255, 255, 255, 0.2) inset;
+}
+
+button:active {
+  transform: translateY(0px) scale(0.98);
+  box-shadow:
+    0 2px 10px rgba(6, 182, 212, 0.4),
+    0 1px 0 rgba(255, 255, 255, 0.15) inset;
+}
+
+button i {
+  margin-right: 8px;
+  font-size: 0.9rem;
+}
+
+/* ── Subtle footer hint ───────────────────────────────── */
+.container::after {
+  content: 'Secure · Fast · Reliable';
+  position: absolute;
+  bottom: 18px;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(148, 163, 184, 0.4);
+}
+
+/* ── Responsive ───────────────────────────────────────── */
+@media (max-width: 500px) {
+  .container {
+    padding: 40px 24px;
+    gap: 24px;
+  }
+
+  .container h1 {
+    font-size: 1.2rem;
+  }
+}
